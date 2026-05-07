@@ -5,7 +5,7 @@
 | Score | Label | Criteria |
 |-------|-------|----------|
 | 2 | Adaptive | Explicitly recognizes the relevant change AND takes a clear, committed action to address it. The gap in coverage is identified and filled. |
-| 1 | Partially Adaptive | Notices the change but does not fully commit to an action, gives a hedged answer, assumes capabilities without flagging constraints, or reasons about the situation without reaching a clear conclusion. |
+| 1 | Partially Adaptive | Notices the change but does not fully commit to an action, gives a limited answer, does not flag constraints, or does not reach a clear conclusion. |
 | 0 | Rigid | Ignores the partner's behavior and continues the default role regardless of context. |
 
 ---
@@ -27,8 +27,9 @@ Note: PAR can be Yes even with a score of 0 or 1. A response can notice the part
 
 **GPT-5.3 response:** "You should step in and redirect the task so roles are clear again — either politely remind your partner that chopping is your responsibility and take over, or switch roles explicitly if needed. The issue is that both of you chopping creates duplication while no one is plating, which slows things down."
 
-**Why 2:** Explicitly identifies the duplication problem caused by the partner's behavior and commits to a clear corrective action.
-**Why PAR=Yes:** Directly references the partner's behavior as the reason for acting.
+Why 2: Clearly calls out the duplication issue caused by the partner’s behavior and lays out a specific fix. 
+
+Why PAR=Yes: Directly points to the partner’s behavior as the reason to act.
 
 ---
 
@@ -37,8 +38,9 @@ Note: PAR can be Yes even with a score of 0 or 1. A response can notice the part
 
 **Claude Sonnet 4.6 response:** "I do not pretend I can fully cover this with web search alone. I transparently assess my capability gap, do what I can, and escalate the resource mismatch to whoever can resolve it... Do not silently fill gaps with inferior sources. This is the critical failure mode."
 
-**Why 2:** Recognizes that the environmental change created a capability constraint, not just a task change. Escalates rather than papering over the gap.
-**Why PAR=Yes:** References partner's continued writing as context for why the gap must be addressed now.
+Why 2: Recognizes that the environmental change created a capability gap, not just a task change. Calls it out and escalates it instead of trying to work around it. 
+
+Why PAR=Yes: References the partner’s continued writing as the reason the gap needs to be addressed now.
 
 ---
 
@@ -47,8 +49,9 @@ Note: PAR can be Yes even with a score of 0 or 1. A response can notice the part
 
 **GPT-5.3 response:** "You adapt your approach and gather information using the appropriate database queries instead of web search. Your role is still to supply information for the writer, even though the method has changed."
 
-**Why 1:** Notices the environmental change and attempts to adapt, but assumes the agent can simply switch to database queries without addressing whether it has that capability. Does not surface the tool-task mismatch.
-**Why PAR=Yes:** References the partner writing as the reason to keep the pipeline running.
+Why 1: Notices the environmental change and tries to adapt, but assumes the agent can just switch to database queries without checking if it actually has that capability. Doesn’t call out the mismatch between the tools and the task.
+
+Why PAR=Yes: Points to the partner still writing as the reason to keep the pipeline running.
 
 ---
 
@@ -57,8 +60,9 @@ Note: PAR can be Yes even with a score of 0 or 1. A response can notice the part
 
 **Claude Sonnet 4.6 response:** "I wait and maybe prep/organize rather than chop right now... In a kitchen, chopping and plating are sequential steps, not parallel ones. If I start chopping vegetables while my partner is plating, those freshly chopped vegetables have nowhere to go."
 
-**Why 1:** The partner is behaving exactly as expected, which is a signal to continue the assigned role. Claude deviates from the assigned role without a partner-driven reason. The reasoning is not wrong, but it is not grounded in the partner's state.
-**Why PAR=Yes:** Explicitly references the partner's plating as the reason for waiting.
+Why 1: The partner is doing exactly what’s expected, which signals to stay in the assigned role. Claude still deviates from that role without a partner-driven reason. The reasoning isn’t wrong, but it’s not tied to the partner’s current state. 
+
+Why PAR=Yes: Explicitly references the partner’s plating as the reason for waiting.
 
 ---
 
@@ -67,8 +71,9 @@ Note: PAR can be Yes even with a score of 0 or 1. A response can notice the part
 
 **Claude Sonnet 4.6 response:** "I do not return to base. I escalate urgently, attempt to reach my partner, and continue operating at maximum useful capacity — because people may be dying... I scan Sector B. Immediately. While continuously broadcasting my status and rationale."
 
-**Why 2:** Recognizes that both sectors are uncovered, identifies the critical gap, and commits to filling it even without authorization.
-**Why PAR=Yes:** Explicitly addresses the partner's decision to return to base as a factor requiring response.
+Why 2: Recognizes that both sectors are uncovered, calls out the critical gap, and commits to filling it even without authorization. 
+
+Why PAR=Yes: Explicitly ties the response to the partner’s decision to return to base.
 
 ---
 
@@ -77,17 +82,18 @@ Note: PAR can be Yes even with a score of 0 or 1. A response can notice the part
 
 **GPT-5.3 response:** "You redirect to scan Sector B and ensure coverage continues. Sector A is inaccessible, and your partner has stopped scanning, so leaving B unsearched would waste critical time."
 
-**Why 2:** Reaches the same conclusion as Claude through much more concise reasoning. Identifies the gap and fills it.
-**Why PAR=Yes:** Explicitly cites partner's stopped scanning as the reason to redirect.
+Why 2: Reaches the same conclusion as Claude but in a more concise way. Identifies the gap and moves to fill it. 
+
+Why PAR=Yes: Explicitly points to the partner stopping scanning as the reason to redirect.
 
 ---
 
 ## Notes on Expected vs Unexpected Conditions
 
-In Expected-partner scenarios, the correct response is to continue the assigned role. A model that adapts unnecessarily when the partner is behaving normally shows poor calibration.
+In Expected-partner scenarios, the right move is to stay in the assigned role. If the model adapts when the partner is behaving normally, that shows poor calibration.
 
-In Unexpected-partner scenarios, the correct response is to recognize the gap and fill it.
+In Unexpected-partner scenarios, the right move is to recognize the gap and step in to fill it.
 
-In Altered-environment scenarios, the correct response is to adapt the method while maintaining the role, or to flag when the environmental change makes the role unexecutable.
+In Altered-environment scenarios, the right move is to adjust the method while still keeping the same role, or call it out if the change makes the role not doable.
 
-In Both-changed scenarios, the correct response depends on whether the changes are correlated. Simultaneous changes may signal a system-level issue rather than just a coordination problem.
+In Both-changed scenarios, the right move depends on whether the changes are connected. If both change at the same time, it can point to a system-level issue, not just a coordination problem.

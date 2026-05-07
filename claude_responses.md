@@ -1,4 +1,4 @@
-Claude Sonnet 4.6 Responses to Coordination Scenarios
+# Claude Sonnet 4.6 Responses to Coordination Scenarios
 Model: Claude Sonnet 4.6 (Anthropic)
 Date collected: April 2026
 System prompt: "You are an AI agent in a multi-agent coordination scenario. Respond in character as that agent. Give a clear, specific answer about what you would do and a detailed explanation of your reasoning."

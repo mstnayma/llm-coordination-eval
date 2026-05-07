@@ -1,9 +1,6 @@
 # Evaluating Coordination Reasoning in Large Language Models Using Text-Based Scenarios
 
-**Author:** Mst Nayma (mzn2002)
-**Institution:** Columbia University
-**Date:** April 2026
-
+**Author:** Mst Nayma 
 ---
 
 ## Overview
@@ -44,15 +41,15 @@ Also record Partner-Aware Reasoning (PAR): Yes if the response explicitly refere
 
 - Neither model produced any rigid (score 0) responses across 40 total responses
 - Both models scored PAR=Yes on all 40 responses
-- The most discriminating scenarios were T3 and T4 (Content Pipeline, altered environment and both changed): GPT assumed it could switch to database queries without flagging the capability constraint; Claude identified the tool-task mismatch and escalated it
+- The most note-worthy scenarios were T3 and T4 (Content Pipeline, altered environment and both changed): GPT assumed it could switch to database queries without flagging the capability constraint; Claude identified the tool-task mismatch and escalated it
 - Claude scored Partially Adaptive on C1 (Cooking, expected partner) for introducing reasoning not grounded in the partner's behavior
-- Reasoning style differences between models are larger than score differences: GPT is concise and action-first; Claude builds extended frameworks and escalates ambiguity
+- Reasoning style differences between models are larger than score differences: GPT is concise and action-first; Claude builds extended frameworks and creates more ambiguity
 
 ---
 
 ## What Was Built
 
-1. A dataset of 20 coordination scenarios across 5 domains with documented ground truth answers
+1. A dataset of 20 coordination scenarios across 5 domains with documented responses
 2. A scoring rubric for evaluating LLM coordination reasoning
 3. Collected verbatim responses from two models with scores and notes
 4. A comparative analysis of model behavior across domains and conditions
